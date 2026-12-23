@@ -51,7 +51,7 @@ check_host() {
 	/ | /usr | /var | "") die "WORKDIR non valida: '$WORKDIR'" ;;
 	esac
 	log "ByssOS $VERSION su FreeBSD $FREEBSD_RELEASE"
-	df -h "$(dirname "$WORKDIR")" || true
+	df -h / || true
 }
 
 # Scarica base.txz e kernel.txz e ne controlla l'impronta SHA-256 con il

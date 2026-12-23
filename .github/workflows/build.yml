@@ -27,12 +27,12 @@ jobs:
       - name: Build in una VM FreeBSD
         uses: vmactions/freebsd-vm@v1
         with:
-          release: "15.0"
+          release: "15.2"
           usesh: true
           mem: 12288
           copyback: true
           run: |
-            sh ./build.sh
+            PACKAGE_SETS="00-base" sh ./build.sh
 
       - name: Prepara QEMU
         run: |
