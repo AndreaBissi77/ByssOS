@@ -1,0 +1,33 @@
+# Progettazione: CAD 2D/3D, elettronica, stampa 3D, simulazione e diagrammi.
+
+# CAD meccanico e architettonico
+FreeCAD
+solvespace
+openscad
+librecad
+qcad
+sweethome3d
+
+# Elettronica
+kicad
+kicad-library-symbols
+kicad-library-footprints
+qucs-s
+ngspice_rework
+fritzing
+gerbv
+
+# Stampa 3D
+PrusaSlicer
+
+# Calcolo e simulazione
+octave
+gmsh
+CalculiX-ccx
+
+# Diagrammi e progettazione software
+drawio
+dia
+plantuml
+graphviz
+umbrello

@@ -29,33 +29,46 @@ jobs:
         with:
           release: "15.2"
           usesh: true
-          mem: 12288
+          mem: 8192
           copyback: true
           run: |
-            PACKAGE_SETS="00-base" sh ./build.sh
+            sh ./build.sh
 
       - name: Prepara QEMU
         run: |
+          # La VM della build resta accesa: libera la memoria per le prove
+          sudo pkill qemu-system || true
+          df -h /
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 ovmf
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 ovmf python3-pil
           xz -dc out/*.img.xz > "$RUNNER_TEMP/byssos.img"
 
-      - name: Prova di avvio (BIOS)
-        run: SERIAL_LOG=serial-bios.log scripts/test-boot.sh "$RUNNER_TEMP/byssos.img" bios
+      # Avvia l'immagine in BIOS e in UEFI, entra come utente live, controlla
+      # che il desktop sia partito e salva gli screenshot.
+      - name: Prova del desktop (BIOS e UEFI)
+        run: |
+          scripts/test-desktop.py "$RUNNER_TEMP/byssos.img" bios test-bios & bios=$!
+          scripts/test-desktop.py "$RUNNER_TEMP/byssos.img" uefi test-uefi & uefi=$!
+          rc=0; wait $bios || rc=1; wait $uefi || rc=1; exit $rc
 
-      - name: Prova di avvio (UEFI)
-        run: SERIAL_LOG=serial-uefi.log scripts/test-boot.sh "$RUNNER_TEMP/byssos.img" uefi
+      - name: Screenshot nel log
+        if: always()
+        run: |
+          for f in test-*/*.jpg; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"; echo "BEGIN $f"; base64 -w 4000 "$f"; echo "END $f"; echo "::endgroup::"
+          done
 
       - name: Carica i log delle prove
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: serial-logs
-          path: serial-*.log
+          name: prove-desktop
+          path: test-*/
           if-no-files-found: ignore
 
       - name: Carica l'immagine

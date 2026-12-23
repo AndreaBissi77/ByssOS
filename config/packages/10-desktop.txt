@@ -1,0 +1,54 @@
+# Ambiente grafico: Xorg, driver video, Xfce e i componenti del desktop ByssOS.
+
+# Grafica e driver
+xorg
+drm-kmod
+
+# Desktop Xfce e accesso grafico
+xfce
+thunar
+lightdm
+slick-greeter
+
+# Barra in alto, dock e ricerca rapida
+xfce4-docklike-plugin
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-battery-plugin
+xfce4-clipman-plugin
+xfce4-screenshooter-plugin
+xfce4-notifyd
+xfce4-screensaver
+xfce4-power-manager
+xfce4-taskmanager
+
+# Audio, rete, dischi esterni
+pulseaudio
+networkmgr
+automount
+fusefs-ntfs
+fusefs-exfat
+gvfs
+xdg-user-dirs
+xdg-desktop-portal-gtk
+gnome-keyring
+mate-polkit
+
+# Utility del desktop
+thunar-archive-plugin
+xarchiver
+mousepad
+ristretto
+galculator
+atril-lite
+
+# Temi e caratteri di partenza (verranno sostituiti dal tema ByssOS)
+qogir-gtk-themes
+papirus-icon-theme
+noto-basic
+noto-emoji
+dejavu
+liberation-fonts-ttf
+
+# Lingua italiana
+it-hunspell

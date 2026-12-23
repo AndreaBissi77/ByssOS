@@ -1,0 +1,100 @@
+#!/bin/sh
+#
+# Installa e rimuove i programmi di ByssOS per categoria.
+#
+#   byssos-software                         elenco delle categorie
+#   byssos-software mostra <categoria>      pacchetti di una categoria
+#   byssos-software installa <categoria>... (oppure "tutto")
+#   byssos-software rimuovi <categoria>...
+#   byssos-software menu                    scelta guidata
+
+set -eu
+
+LISTS=${BYSSOS_LISTS:-/usr/local/share/byssos/packages}
+
+die() { echo "Errore: $*" >&2; exit 1; }
+
+categories() {
+	for f in "$LISTS"/[2-9]*.txt; do
+		basename "$f" .txt | sed 's/^[0-9]*-//'
+	done
+}
+
+list_file() {
+	for f in "$LISTS"/[2-9]*-"$1".txt; do
+		[ -f "$f" ] && { echo "$f"; return 0; }
+	done
+	die "categoria sconosciuta: $1 (disponibili: $(categories | xargs))"
+}
+
+packages() { sed -e 's/#.*//' "$1" | xargs -n 1; }
+
+as_root() {
+	if [ "$(id -u)" = 0 ]; then "$@"; else doas "$@"; fi
+}
+
+show_categories() {
+	echo "Categorie di programmi:"
+	for c in $(categories); do
+		f=$(list_file "$c")
+		total=0 present=0
+		for p in $(packages "$f"); do
+			total=$((total + 1))
+			if pkg info -e "$p"; then present=$((present + 1)); fi
+		done
+		printf '  %-16s %2d di %2d installati\n' "$c" "$present" "$total"
+	done
+}
+
+# Traduce i nomi delle categorie nell'elenco dei pacchetti.
+collect() {
+	[ $# -gt 0 ] || die "indica almeno una categoria (oppure \"tutto\")"
+	[ "$1" != tutto ] || set -- $(categories)
+	for c in "$@"; do
+		f=$(list_file "$c") || exit 1
+		packages "$f"
+	done
+}
+
+install_cats() {
+	pkgs=$(collect "$@")
+	# pkg mostra lo spazio necessario e chiede conferma
+	as_root pkg install $pkgs
+}
+
+remove_cats() {
+	pkgs=
+	for p in $(collect "$@"); do
+		if pkg info -e "$p"; then pkgs="$pkgs $p"; fi
+	done
+	[ -n "$pkgs" ] || { echo "Nessun programma da rimuovere."; return 0; }
+	as_root pkg delete $pkgs
+}
+
+menu() {
+	while :; do
+		clear
+		echo "ByssOS Software"
+		echo
+		show_categories
+		echo
+		printf 'Categoria da installare ("tutto", oppure Invio per uscire): '
+		read -r choice || return 0
+		[ -n "$choice" ] || return 0
+		(install_cats $choice) || true
+		printf '\nPremi Invio per continuare. '
+		read -r _ || return 0
+	done
+}
+
+cmd=${1:-elenco}
+[ $# -eq 0 ] || shift
+case "$cmd" in
+elenco) show_categories ;;
+mostra) collect "$@" ;;
+installa) install_cats "$@" ;;
+rimuovi) remove_cats "$@" ;;
+menu) menu ;;
+-h | --help | aiuto) sed -n '3,9s/^# \{0,1\}//p' "$0" ;;
+*) die "comando sconosciuto: $cmd (prova: byssos-software aiuto)" ;;
+esac

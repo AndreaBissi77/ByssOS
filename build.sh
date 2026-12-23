@@ -10,8 +10,10 @@
 #
 # Variabili utili (tutte facoltative):
 #   FREEBSD_RELEASE  versione di FreeBSD da usare (predefinita: quella in uso)
-#   PACKAGE_SETS     liste di config/packages/ da installare, senza .txt
-#                    (predefinite: tutte), es. "00-base 10-desktop"
+#   PACKAGE_SETS     liste di config/packages/ da installare, senza .txt.
+#                    Predefinite: base, desktop e applicazioni. "tutto" le
+#                    installa tutte (circa 30 GB). Le altre categorie si
+#                    aggiungono dal sistema avviato con byssos-software.
 #   UPDATE_BASE      "no" per saltare le patch di sicurezza di freebsd-update
 #   WORKDIR          cartella di lavoro (predefinita: /usr/obj/byssos)
 #   OUTDIR           dove salvare l'immagine (predefinita: ./out)
@@ -26,6 +28,7 @@ MIRROR=${MIRROR:-https://download.freebsd.org/releases/$ARCH}
 WORKDIR=${WORKDIR:-/usr/obj/byssos}
 OUTDIR=${OUTDIR:-$SRCDIR/out}
 UPDATE_BASE=${UPDATE_BASE:-yes}
+PACKAGE_SETS=${PACKAGE_SETS:-00-base 10-desktop 20-applicazioni}
 
 ROOT=$WORKDIR/root
 DIST=$WORKDIR/dist/$FREEBSD_RELEASE
@@ -107,20 +110,22 @@ update_base() {
 }
 
 package_lists() {
-	if [ -n "${PACKAGE_SETS:-}" ]; then
-		for set in $PACKAGE_SETS; do
-			f=$SRCDIR/config/packages/$set.txt
-			[ -f "$f" ] || die "lista di pacchetti inesistente: $f"
-			echo "$f"
-		done
-	else
+	if [ "$PACKAGE_SETS" = tutto ]; then
 		ls "$SRCDIR"/config/packages/*.txt
+		return 0
 	fi
+	for set in $PACKAGE_SETS; do
+		f=$SRCDIR/config/packages/$set.txt
+		[ -f "$f" ] || die "lista di pacchetti inesistente: $f"
+		echo "$f"
+	done
 }
 
 install_packages() {
-	pkgs=$(package_lists | xargs cat | sed -e 's/#.*//' | xargs)
-	[ -n "$pkgs" ] || { log "Nessun pacchetto da installare"; return 0; }
+	lists=$(package_lists)
+	# shellcheck disable=SC2086
+	pkgs=$(sed -e 's/#.*//' $lists | xargs)
+	all_pkgs=$(sed -e 's/#.*//' "$SRCDIR"/config/packages/*.txt | xargs)
 
 	log "Installazione dei pacchetti"
 	cp /etc/resolv.conf "$ROOT/etc/resolv.conf"
@@ -132,11 +137,11 @@ install_packages() {
 	# shellcheck disable=SC2086
 	chroot "$ROOT" env $pkg_env pkg update -f
 
-	# Controlla tutti i nomi prima di installare, cosi' un errore di
-	# battitura nelle liste si vede subito e tutto insieme.
+	# Controlla i nomi di tutte le liste, anche di quelle che non finiscono
+	# nell'immagine: byssos-software le usa sul sistema avviato.
 	chroot "$ROOT" pkg rquery -a '%n' | sort -u >"$WORKDIR/available.txt"
 	missing=
-	for p in $pkgs; do
+	for p in $all_pkgs; do
 		grep -qxF "$p" "$WORKDIR/available.txt" || missing="$missing $p"
 	done
 	[ -z "$missing" ] || die "pacchetti non trovati nel repository di FreeBSD:$missing"
@@ -153,16 +158,24 @@ install_packages() {
 apply_overlay() {
 	log "Copia dei file di ByssOS (overlay)"
 	(cd "$SRCDIR/overlay" && tar -cf - --uid 0 --gid 0 .) | tar -xpf - -C "$ROOT"
+	mkdir -p "$ROOT/usr/local/share/byssos/packages"
+	cp "$SRCDIR"/config/packages/*.txt "$ROOT/usr/local/share/byssos/packages/"
 }
 
 configure_system() {
 	log "Utenti e identita' del sistema"
 
 	# Utente della sessione live: nome "live", password "live".
-	pw -R "$ROOT" useradd live -m -c "Utente live ByssOS" -G wheel,operator -s /bin/sh
+	pw -R "$ROOT" useradd live -m -c "Utente live ByssOS" -G wheel,operator,video -s /bin/sh
 	echo live | pw -R "$ROOT" usermod live -h 0
 	# root non ha password utilizzabile: si amministra con doas.
 	pw -R "$ROOT" usermod root -h -
+
+	# Impostazioni del desktop ByssOS per l'utente live
+	cp -R "$ROOT/usr/local/share/byssos/skel/." "$ROOT/home/live/"
+	chroot "$ROOT" chown -R live:live /home/live
+
+	ln -sf /usr/share/zoneinfo/Europe/Rome "$ROOT/etc/localtime"
 
 	# Nome del sistema nel messaggio di login della console.
 	sed -i '' 's|%s/%m (%h) (%t)|ByssOS/%m (%h) (%t)|' "$ROOT/etc/gettytab"

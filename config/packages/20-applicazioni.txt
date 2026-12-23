@@ -1,0 +1,6 @@
+# Applicazioni di uso quotidiano.
+firefox
+thunderbird
+libreoffice
+it-libreoffice
+vlc

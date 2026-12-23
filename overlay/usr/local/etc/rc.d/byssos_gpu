@@ -1,0 +1,47 @@
+#!/bin/sh
+
+# PROVIDE: byssos_gpu
+# REQUIRE: FILESYSTEMS kld
+# BEFORE: lightdm
+#
+# Riconosce la scheda video e carica il driver adatto (Intel o AMD).
+# Nelle macchine virtuali, e se nessun driver va bene, Xorg usa i driver
+# generici scfb (UEFI) o vesa (BIOS).
+#
+# Se lo schermo resta nero, dal menu di avvio scegliere il prompt del loader e
+# scrivere:  set byssos.gpu=off   e poi   boot
+
+. /etc/rc.subr
+
+name="byssos_gpu"
+rcvar="byssos_gpu_enable"
+start_cmd="byssos_gpu_start"
+stop_cmd=":"
+
+byssos_gpu_start()
+{
+	if [ "$(kenv -q byssos.gpu)" = "off" ]; then
+		echo "Driver video disattivati (byssos.gpu=off)."
+		return 0
+	fi
+	vendors=$(pciconf -l | sed -n 's/.*class=0x03.*vendor=0x\([0-9a-f]*\).*/\1/p')
+	for vendor in $vendors; do
+		case "$vendor" in
+		8086)
+			echo "Scheda video Intel: carico i915kms."
+			kldload -n i915kms
+			;;
+		1002)
+			echo "Scheda video AMD: carico amdgpu."
+			kldload -n amdgpu
+			# Le schede piu' vecchie usano il driver radeon
+			[ -e /dev/dri/card0 ] || kldload -n radeonkms
+			;;
+		esac
+	done
+	return 0
+}
+
+load_rc_config $name
+: ${byssos_gpu_enable:="NO"}
+run_rc_command "$1"

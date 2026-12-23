@@ -1,0 +1,72 @@
+# Cybersecurity: analisi di rete, test di sicurezza, reverse engineering,
+# analisi forense e difesa. Da usare solo su sistemi propri o con permesso.
+
+# Rete e ricognizione
+nmap
+masscan
+wireshark
+tcpdump
+ngrep
+arp-scan
+p0f
+hping3
+ettercap
+socat
+amass
+subfinder
+httpx
+
+# Applicazioni web
+zaproxy
+nikto
+whatweb
+py312-sqlmap
+nuclei
+gobuster
+ffuf
+dirbuster
+
+# Password e autenticazione
+john
+hashcat
+hydra
+medusa
+ncrack
+crunch
+
+# Wi-Fi
+aircrack-ng
+
+# Framework e sviluppo di exploit
+metasploit
+py312-pwntools
+py312-impacket
+py312-scapy
+
+# Reverse engineering e debug
+ghidra
+radare2
+rizin
+gdb
+gef
+binwalk
+yara
+
+# Analisi forense e recupero dati
+sleuthkit
+py312-volatility3
+testdisk
+foremost
+p5-Image-ExifTool
+
+# Difesa, rilevamento e privacy
+suricata
+clamav
+lynis
+gnupg
+keepassxc
+openvpn
+wireguard-tools
+tor
+torsocks
+proxychains-ng

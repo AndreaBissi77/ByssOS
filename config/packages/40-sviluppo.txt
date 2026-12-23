@@ -1,0 +1,65 @@
+# Sviluppo software: linguaggi, strumenti di build, editor e database.
+
+# Controllo versione
+git
+git-lfs
+gh
+lazygit
+
+# Linguaggi
+python3
+py312-pip
+py312-virtualenv
+rust
+go
+node
+npm
+openjdk21
+php84
+ruby
+lua54
+zig
+
+# Compilatori e build
+llvm
+gcc
+cmake
+ninja
+meson
+gmake
+autoconf
+automake
+pkgconf
+ccache
+nasm
+valgrind
+maven
+gradle
+
+# Editor e IDE
+vscode
+neovim
+geany
+qtcreator
+meld
+
+# Terminale
+tmux
+zsh
+fish
+bash
+jq
+ripgrep
+fd-find
+bat
+htop
+btop
+curl
+wget
+
+# Container, virtualizzazione e database
+podman-suite
+qemu
+sqlite3
+postgresql17-client
+dbeaver

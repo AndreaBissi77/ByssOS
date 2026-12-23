@@ -1,3 +1,5 @@
 out/
 *.img
 *.img.xz
+/test-bios/
+/test-uefi/

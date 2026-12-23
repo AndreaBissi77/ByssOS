@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Preparazione del desktop ByssOS
+Exec=/usr/local/libexec/byssos/session-setup
+OnlyShowIn=XFCE;
+NoDisplay=true

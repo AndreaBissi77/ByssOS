@@ -1,0 +1,18 @@
+# Grafica: immagini, disegno, foto, 3D, video e audio.
+gimp
+inkscape
+krita
+mypaint
+blender
+darktable
+rawtherapee
+hugin
+scribus
+fontforge
+synfig
+ImageMagick7
+kdenlive
+shotcut
+obs-studio
+audacity
+handbrake
