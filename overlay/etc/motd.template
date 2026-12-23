@@ -1,0 +1,7 @@
+
+  Benvenuto in ByssOS!
+
+  ByssOS e' un sistema operativo desktop basato su FreeBSD.
+  Versione installata:      cat /etc/byssos-release
+  Comandi da amministratore: doas <comando>   (es. doas pkg install firefox)
+

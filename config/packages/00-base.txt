@@ -1,0 +1,4 @@
+# Strumenti di base presenti in ogni immagine di ByssOS.
+# Un pacchetto per riga; le righe che iniziano con # sono commenti.
+doas
+nano

@@ -1,0 +1,3 @@
+# Dispositivo        Punto di mount  Tipo   Opzioni         Dump  Pass
+/dev/ufs/BYSSOS      /               ufs    rw,noatime      1     1
+tmpfs                /tmp            tmpfs  rw,mode=1777    0     0
