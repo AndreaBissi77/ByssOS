@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-terminal" version="1.0">
+  <property name="font-use-system" type="bool" value="true"/>
+  <property name="color-foreground" type="string" value="#cfe6ea"/>
+  <property name="color-background" type="string" value="#071524"/>
+  <property name="color-cursor" type="string" value="#7fe9d6"/>
+  <property name="color-palette" type="string" value="#0c2135;#ff8a78;#7fe9d6;#f4cf7c;#8db8ff;#d6a8ff;#7fd4f0;#cfe6ea;#5c7f8c;#ffa899;#a6f2e4;#ffe0a0;#b3d0ff;#e6caff;#aee6f7;#ffffff"/>
+  <property name="misc-menubar-default" type="bool" value="false"/>
+  <property name="misc-borders-default" type="bool" value="true"/>
+</channel>

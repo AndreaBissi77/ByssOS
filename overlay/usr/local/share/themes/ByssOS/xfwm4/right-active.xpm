@@ -1,0 +1,11 @@
+/* XPM */
+static const char *right_active[] = {
+/* columns rows colors chars-per-pixel */
+"2 4 1 1 ",
+"  c #7FE9D6",
+/* pixels */
+"  ",
+"  ",
+"  ",
+"  "
+};

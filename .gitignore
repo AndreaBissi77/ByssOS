@@ -3,3 +3,5 @@ out/
 *.img.xz
 /test-bios/
 /test-uefi/
+__pycache__/
+overlay/usr/local/share/themes/ByssOS/gtk-3.0/base.css

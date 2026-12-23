@@ -1,16 +1,30 @@
 #!/bin/sh
-# Imposta lo sfondo di ByssOS sui monitor che non ne hanno ancora uno scelto
-# dall'utente. Il nome del monitor dipende dal PC, quindi si fa all'accesso.
+# Prepara il desktop di ByssOS a ogni accesso e tiene attiva l'interfaccia.
+
+# Sfondo sui monitor che non ne hanno ancora uno scelto dall'utente. Il nome
+# del monitor dipende dal PC, quindi si fa all'accesso.
 
 wallpaper=/usr/local/share/backgrounds/byssos/byssos.jpg
 
 xrandr --listmonitors | awk 'NR > 1 { print $NF }' | while read -r monitor; do
 	key=/backdrop/screen0/monitor$monitor/workspace0
 	xfconf-query -c xfce4-desktop -p "$key/byssos" >/dev/null 2>&1 && continue
-	for ws in 0 1; do
+	for ws in 0 1 2 3 4; do
 		key=/backdrop/screen0/monitor$monitor/workspace$ws
 		xfconf-query -c xfce4-desktop -n -t string -p "$key/last-image" -s "$wallpaper"
 		xfconf-query -c xfce4-desktop -n -t int -p "$key/image-style" -s 5
 	done
 	xfconf-query -c xfce4-desktop -n -t bool -p "/backdrop/screen0/monitor$monitor/workspace0/byssos" -s true
 done
+
+byssos-benvenuto --primo-avvio &
+
+# Se l'interfaccia si chiude per un errore riparte da sola, al massimo cinque
+# volte. Il registro e' in ~/.cache/byssos-stanze.log
+mkdir -p "$HOME/.cache"
+for _ in 1 2 3 4 5; do
+	byssos-stanze >>"$HOME/.cache/byssos-stanze.log" 2>&1 && exit 0
+	sleep 1
+done
+# Senza interfaccia resta comunque un menu da cui lavorare
+exec xfce4-appfinder

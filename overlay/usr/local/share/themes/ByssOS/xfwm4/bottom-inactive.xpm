@@ -1,0 +1,9 @@
+/* XPM */
+static const char *bottom_inactive[] = {
+/* columns rows colors chars-per-pixel */
+"4 2 1 1 ",
+"  c #1C4260",
+/* pixels */
+"    ",
+"    "
+};

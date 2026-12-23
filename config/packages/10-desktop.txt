@@ -10,11 +10,11 @@ thunar
 lightdm
 slick-greeter
 
-# Barra in alto, dock e ricerca rapida
-xfce4-docklike-plugin
-xfce4-whiskermenu-plugin
+# Interfaccia Stanze (Python e GTK) e pannello di stato
+python3
+py312-pygobject
+libwnck3
 xfce4-pulseaudio-plugin
-xfce4-battery-plugin
 xfce4-clipman-plugin
 xfce4-screenshooter-plugin
 xfce4-notifyd
@@ -42,9 +42,10 @@ ristretto
 galculator
 atril-lite
 
-# Temi e caratteri di partenza (verranno sostituiti dal tema ByssOS)
+# Basi del tema ByssOS e caratteri
 qogir-gtk-themes
 papirus-icon-theme
+jetbrains-mono
 noto-basic
 noto-emoji
 dejavu

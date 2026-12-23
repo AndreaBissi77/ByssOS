@@ -2,7 +2,7 @@
 Type=Application
 Name=ByssOS Software
 Comment=Installa i programmi per cybersecurity, sviluppo, progettazione e grafica
-Exec=byssos-software menu
+Exec=byssos-benvenuto
 Icon=system-software-install
-Terminal=true
+Terminal=false
 Categories=System;PackageManager;

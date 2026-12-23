@@ -181,6 +181,13 @@ configure_system() {
 	sed -i '' 's|%s/%m (%h) (%t)|ByssOS/%m (%h) (%t)|' "$ROOT/etc/gettytab"
 	grep -q 'ByssOS/%m' "$ROOT/etc/gettytab" || die "banner di login non modificato in /etc/gettytab"
 
+	# Tema GTK: si ricava da quello installato dai pacchetti
+	if [ -d "$ROOT/usr/local/share/themes/Qogir-Dark" ]; then
+		sh "$SRCDIR/scripts/colora-tema.sh" "$ROOT/usr/local/share/themes"
+		chroot "$ROOT" fc-cache -f
+		chroot "$ROOT" python3 -m compileall -q /usr/local/lib/byssos
+	fi
+
 	base_version=$(sh "$ROOT/bin/freebsd-version" -u)
 	cat >"$ROOT/etc/byssos-release" <<-EOF
 		NAME="ByssOS"

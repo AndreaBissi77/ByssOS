@@ -128,11 +128,11 @@ def main():
             missing = [p for p in PROCESSES if serial.run(f"pgrep -x {p} >/dev/null")[0]]
             time.sleep(2)
         time.sleep(12)
-        shot("1-desktop")
+        shot("1-benvenuto")
         if missing:
             say(f"ERRORE: processi non avviati: {' '.join(missing)}")
             for c in ("ps ax | tail -40", "doas -n true", "tail -40 /var/log/Xorg.0.log",
-                      "tail -40 /var/log/lightdm/lightdm.log", "tail -40 ~/.xsession-errors"):
+                      "tail -40 /var/log/lightdm/lightdm.log", "tail -40 ~/.xsession-errors", "tail -40 ~/.cache/byssos-stanze.log"):
                 say(f"$ {c}\n{serial.run(c)[1]}")
             return 1
         say(f"desktop avviato dopo {time.monotonic() - t0:.0f}s")
@@ -143,13 +143,29 @@ def main():
             say(f"$ {c}\n{serial.run(c)[1]}")
 
         serial.run("export DISPLAY=:0 LANG=it_IT.UTF-8 DBUS_SESSION_BUS_ADDRESS=$(procstat -e $(pgrep -x xfce4-panel) | tr ' ' '\\n' | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')")
-        say("menu: %s" % (serial.run("xfce4-popup-whiskermenu"),))
-        time.sleep(4)
-        shot("2-menu")
-        serial.run("xfce4-popup-whiskermenu")
-        serial.run("(thunar >/dev/null 2>&1 &) ; (xfce4-terminal -x byssos-software menu >/dev/null 2>&1 &)")
-        time.sleep(10)
-        shot("3-finestre")
+        serial.run("pkill -f benvenuto.py")
+        if serial.run("pgrep -f stanze.py >/dev/null")[0]:
+            say("ERRORE: interfaccia Stanze non avviata\n" + serial.run("cat ~/.cache/byssos-stanze.log; ls -la /usr/local/lib/byssos")[1])
+            shot("errore")
+            return 1
+        time.sleep(3)
+        shot("2-casa")
+        rc, out = serial.run("byssos-stanze vai sviluppo")
+        if rc:
+            say(f"ERRORE: byssos-stanze: {out}")
+            return 1
+        for c in ("xfce4-terminal", "thunar", "mousepad"):
+            serial.run(f"({c} >/dev/null 2>&1 &)")
+            time.sleep(4)
+        shot("3-sviluppo")
+        serial.run("byssos-stanze cerca")
+        time.sleep(3)
+        shot("4-cerca")
+        errori = serial.run("cat ~/.cache/byssos-stanze.log")[1]
+        say(f"registro di Stanze: {errori or 'vuoto'}")
+        if "Traceback" in errori:
+            say("ERRORE: Stanze ha segnalato un errore")
+            return 1
         say("OK")
         return 0
     except (TimeoutError, RuntimeError) as e:

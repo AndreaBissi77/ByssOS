@@ -1,0 +1,2 @@
+include "../../Qogir-Dark/gtk-2.0/gtkrc"
+gtk-color-scheme = "selected_bg_color:#2f8f83\nselected_fg_color:#ffffff"

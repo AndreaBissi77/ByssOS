@@ -1,0 +1,3 @@
+#!/bin/sh
+# Comandi dell'interfaccia: byssos-stanze vai sviluppo, byssos-stanze cerca...
+exec python3 /usr/local/lib/byssos/stanze.py "$@"

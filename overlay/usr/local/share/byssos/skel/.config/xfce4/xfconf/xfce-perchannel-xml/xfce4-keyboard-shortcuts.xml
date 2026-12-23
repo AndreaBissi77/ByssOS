@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="custom" type="empty">
+      <property name="override" type="bool" value="true"/>
+      <property name="&lt;Super&gt;1" type="string" value="byssos-stanze vai 1"/>
+      <property name="&lt;Super&gt;2" type="string" value="byssos-stanze vai 2"/>
+      <property name="&lt;Super&gt;3" type="string" value="byssos-stanze vai 3"/>
+      <property name="&lt;Super&gt;4" type="string" value="byssos-stanze vai 4"/>
+      <property name="&lt;Super&gt;5" type="string" value="byssos-stanze vai 5"/>
+      <property name="&lt;Super&gt;space" type="string" value="byssos-stanze cerca"/>
+      <property name="&lt;Super&gt;Return" type="string" value="byssos-stanze primo"/>
+      <property name="&lt;Super&gt;t" type="string" value="exo-open --launch TerminalEmulator"/>
+      <property name="&lt;Super&gt;e" type="string" value="thunar"/>
+      <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value="exo-open --launch TerminalEmulator"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Delete" type="string" value="xfce4-session-logout"/>
+      <property name="&lt;Alt&gt;F2" type="string" value="xfce4-appfinder --collapsed"/>
+      <property name="Print" type="string" value="xfce4-screenshooter"/>
+    </property>
+  </property>
+</channel>

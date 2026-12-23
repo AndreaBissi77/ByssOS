@@ -1,0 +1,37 @@
+/* Tema GTK di ByssOS: i colori del fondale sopra le forme di Qogir.
+   base.css viene creato durante la build da scripts/colora-tema.sh. */
+@import url("base.css");
+
+@define-color theme_bg_color #0c2135;
+@define-color theme_base_color #071524;
+@define-color theme_fg_color #e6f4f6;
+@define-color theme_text_color #e6f4f6;
+@define-color theme_selected_bg_color #7fe9d6;
+@define-color theme_selected_fg_color #04211f;
+
+window.background, dialog, .background, notebook > stack, stackswitcher, toolbar, menubar, .menubar,
+statusbar, actionbar, searchbar, paned > separator,
+notebook > header { background-color: #0c2135; background-image: none; color: #e6f4f6; }
+window.thunar notebook scrolledwindow.frame.standard-view,
+.view, iconview, treeview.view, textview text, textview, list, listview, .sidebar, .thunar .sidebar .view,
+placessidebar, scrolledwindow.frame, entry, spinbutton:not(.vertical) {
+  background-color: #071524; background-image: none; color: #e6f4f6; }
+headerbar, .titlebar { background-color: #12304a; background-image: none; color: #e6f4f6; }
+menu, .menu, .context-menu, popover.background { background-color: #12304a; color: #e6f4f6; }
+tooltip, tooltip.background { background-color: #04101c; color: #e6f4f6; }
+
+button { color: #e6f4f6; }
+button.suggested-action, switch:checked, check:checked, radio:checked, progressbar progress,
+scale highlight, levelbar block.filled { background-color: #7fe9d6; background-image: none; color: #04211f; }
+*:selected, .view:selected, iconview:selected, treeview.view:selected, textview text selection, entry selection,
+label selection, row:selected, menuitem:hover, menu menuitem:hover, menubar > menuitem:hover, modelbutton:hover {
+  background-color: #7fe9d6; background-image: none; color: #04211f; }
+row:selected label, menuitem:hover label, menuitem:hover accelerator { color: #04211f; }
+entry:focus, spinbutton:focus { border-color: #7fe9d6; box-shadow: inset 0 0 0 1px #7fe9d6; }
+notebook > header tab:checked { box-shadow: inset 0 -3px #7fe9d6; color: #ffffff; }
+link, button.link, *:link { color: #7fe9d6; }
+
+/* Pannello di stato: rete, volume, batteria e notifiche */
+.xfce4-panel.background, .xfce4-panel { background-color: rgba(5, 18, 32, 0.90); border-radius: 14px; color: #e6f4f6; }
+.xfce4-panel button { background: transparent; border: 0; box-shadow: none; border-radius: 10px; color: #e6f4f6; }
+.xfce4-panel button:hover { background-color: rgba(127, 233, 214, 0.18); }

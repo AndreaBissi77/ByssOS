@@ -1,0 +1,3 @@
+#!/bin/sh
+# Schermata per scegliere le categorie di programmi.
+exec python3 /usr/local/lib/byssos/benvenuto.py "$@"

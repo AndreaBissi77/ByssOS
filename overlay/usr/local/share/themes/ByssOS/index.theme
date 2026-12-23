@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=ByssOS
+Comment=Tema di ByssOS, basato su Qogir
+
+[X-GNOME-Metatheme]
+GtkTheme=ByssOS
+MetacityTheme=ByssOS
+IconTheme=Papirus-Dark

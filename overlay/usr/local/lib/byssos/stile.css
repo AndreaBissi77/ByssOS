@@ -1,0 +1,63 @@
+/* Aspetto dei programmi di ByssOS */
+.barra, .testata, .invito, .ricerca { background: transparent; font-family: "Lexend"; color: #e6f4f6; }
+.barra .contenuto, .testata .contenuto { background: rgba(5, 18, 32, 0.90); border-radius: 18px; }
+.barra .contenuto { padding: 18px 12px 14px; }
+.barra label, .testata label { font-size: 15px; }
+.barra .marchio { font-size: 21px; font-weight: 600; padding: 0 10px 14px; }
+.barra .conto { font-size: 13px; opacity: 0.8; }
+.barra .ora { font-size: 34px; font-weight: 300; padding: 12px 10px 0; }
+.barra .spegni { min-width: 44px; min-height: 44px; padding: 0; }
+.barra .spegni:hover { background: rgba(255, 157, 134, 0.25); }
+.barra .data { font-size: 13px; color: #b3cdd4; padding: 0 10px 2px; }
+
+.barra button, .testata button, .invito button {
+  background: transparent; background-image: none; border: 0; box-shadow: none; text-shadow: none;
+  color: #e6f4f6; border-radius: 12px; font-weight: normal; -gtk-icon-shadow: none; outline-offset: -4px;
+}
+.barra button label, .testata button label, .invito button label { color: inherit; }
+.barra .voce { min-height: 50px; padding: 0 12px; }
+.barra .voce:hover, .testata .modo:hover { background: rgba(127, 233, 214, 0.14); }
+.barra .cerca { min-height: 46px; padding: 0 12px; border: 1px solid rgba(127, 233, 214, 0.35); }
+.barra .cerca:hover { border-color: #7fe9d6; }
+.barra .attiva, .barra .attiva:hover, .testata .attiva, .testata .attiva:hover { background: #7fe9d6; color: #04211f; }
+
+.testata .contenuto { padding: 6px 6px 6px 20px; }
+.testata .titolo { font-size: 24px; font-weight: 500; }
+.testata .nota { font-size: 14px; color: #cfe6ea; }
+.testata .modo { padding: 0 14px; font-size: 14px; }
+
+.invito-titolo { font-size: 25px; font-weight: 500; text-shadow: 0 1px 6px rgba(4, 14, 26, 0.8); }
+.invito .app { padding: 18px 10px 14px; min-width: 132px; background: rgba(5, 18, 32, 0.78); border-radius: 16px; }
+.invito .app:hover { background: rgba(18, 58, 82, 0.92); }
+.invito .installa { padding: 14px 26px; background: #7fe9d6; color: #04211f; font-weight: 500; font-size: 15px; }
+.invito .installa:hover { background: #a6f2e4; }
+
+.ricerca .contenuto { background: #0c2135; border: 2px solid #7fe9d6; border-radius: 18px; padding: 10px; }
+.ricerca entry { background: transparent; background-image: none; border: 0; box-shadow: none; color: #ffffff; font-size: 23px; min-height: 58px; padding: 0 14px; caret-color: #7fe9d6; }
+.ricerca list, .ricerca row { background: transparent; color: #e6f4f6; }
+.ricerca row { padding: 9px 14px; border-radius: 12px; }
+.ricerca row:selected { background: #7fe9d6; color: #04211f; }
+.ricerca row label { color: inherit; }
+.ricerca .riga-titolo { font-size: 16px; font-weight: 500; }
+.ricerca .riga-nota { font-size: 13px; opacity: 0.85; }
+
+.benvenuto { background: #06182a; color: #e6f4f6; font-family: "Lexend"; }
+.benvenuto .titolo { font-size: 42px; font-weight: 600; }
+.benvenuto .testo { font-size: 18px; color: #cfe6ea; }
+.benvenuto .totale { font-size: 68px; font-weight: 600; }
+.benvenuto .piccolo { font-size: 16px; color: #cfe6ea; }
+.benvenuto button { background-image: none; border: 0; border-radius: 0; box-shadow: none; text-shadow: none; }
+.benvenuto .conferma, .benvenuto .salta { border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 500; }
+.benvenuto .conferma { background: #e6f4f6; color: #06182a; }
+.benvenuto .conferma:hover { background: #ffffff; }
+.benvenuto .salta { background: transparent; color: #e6f4f6; font-size: 16px; }
+.benvenuto .salta:hover { background: rgba(230, 244, 246, 0.12); }
+.benvenuto .conferma label, .benvenuto .salta label, .benvenuto .blocco label { color: inherit; }
+.benvenuto .blocco { padding: 30px 32px; color: #06182a; outline-offset: -8px; }
+.benvenuto .blocco .nome { font-size: 28px; font-weight: 600; }
+.benvenuto .blocco .esempi { font-size: 17px; }
+.benvenuto .blocco .peso { font-size: 24px; font-weight: 600; }
+.benvenuto .blocco .scelta { font-size: 16px; font-weight: 600; padding: 7px 18px; border-radius: 20px; border: 2px solid #06182a; }
+.benvenuto .blocco .si { background: #06182a; color: #ffffff; }
+.benvenuto .cybersecurity { background: #7fe9d6; } .benvenuto .sviluppo { background: #8db8ff; }
+.benvenuto .progettazione { background: #f4cf7c; } .benvenuto .grafica { background: #ff9d86; }
