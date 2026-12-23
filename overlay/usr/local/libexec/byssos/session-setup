@@ -17,7 +17,8 @@ xrandr --listmonitors | awk 'NR > 1 { print $NF }' | while read -r monitor; do
 	xfconf-query -c xfce4-desktop -n -t bool -p "/backdrop/screen0/monitor$monitor/workspace0/byssos" -s true
 done
 
-byssos-benvenuto --primo-avvio &
+# Il benvenuto si apre quando l'interfaccia e' gia' sullo schermo
+(sleep 4; byssos-benvenuto --primo-avvio) &
 
 # Se l'interfaccia si chiude per un errore riparte da sola, al massimo cinque
 # volte. Il registro e' in ~/.cache/byssos-stanze.log

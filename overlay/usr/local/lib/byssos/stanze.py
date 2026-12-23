@@ -525,9 +525,17 @@ class Shell(Gtk.Application):
             self.controllo = 0
         if posti:
             self.controllo = GLib.timeout_add(120, self.verifica, posti)
+        # Un programma a tutto schermo copre anche barra e testata
+        pieno = any(f.is_fullscreen() and not f.is_minimized() and f.get_workspace() == self.schermo.get_active_workspace()
+                    for f in self.schermo.get_windows())
+        for fissa_ in (self.barra.finestra, self.testata.finestra):
+            fissa_.set_visible(not pieno)
         self.barra.aggiorna(n, [len(o) for o in self.ordine])
         self.testata.aggiorna(STANZE[n], len(qui), modo)
         if qui:
+            self.invito.nascondi()
+            self.invito_per = None
+        elif pieno:
             self.invito.nascondi()
             self.invito_per = None
         elif self.invito_per != n:

@@ -18,7 +18,29 @@ rcvar="byssos_gpu_enable"
 start_cmd="byssos_gpu_start"
 stop_cmd=":"
 
+# In UEFI, senza un driver specifico, Xorg non sceglie da solo il driver
+# generico scfb e si ferma: glielo indica questo file.
+scfb_conf="/usr/local/etc/X11/xorg.conf.d/90-byssos-scfb.conf"
+
 byssos_gpu_start()
+{
+	load_driver
+	if [ "$(sysctl -n machdep.bootmethod)" = "UEFI" ] && [ ! -e /dev/dri/card0 ]; then
+		echo "Schermo UEFI: uso il driver generico scfb."
+		cat > "$scfb_conf" <<-'END'
+			# Creato a ogni avvio da /usr/local/etc/rc.d/byssos_gpu
+			Section "Device"
+				Identifier "Schermo UEFI"
+				Driver "scfb"
+			EndSection
+		END
+	else
+		rm -f "$scfb_conf"
+	fi
+	return 0
+}
+
+load_driver()
 {
 	if [ "$(kenv -q byssos.gpu)" = "off" ]; then
 		echo "Driver video disattivati (byssos.gpu=off)."

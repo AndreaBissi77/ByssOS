@@ -121,6 +121,7 @@ class Benvenuto(Gtk.Window):
         riga.pack_start(griglia, True, True, 0)
         self.add(riga)
         self.aggiorna()
+        self.connect("map-event", lambda *_: self.present())
         threading.Thread(target=lambda: GLib.idle_add(self.rileva, installati()), daemon=True).start()
 
     def blocco(self, s):
