@@ -32,6 +32,13 @@ from comune import (  # noqa: E402
 from gi.repository import GdkX11, Wnck  # noqa: E402,F401
 from disposizione import MODI, disponi  # noqa: E402
 
+try:  # da GLib 2.80 la classe sta in un modulo separato
+    gi.require_version("GioUnix", "2.0")
+    from gi.repository import GioUnix
+    DesktopAppInfo = GioUnix.DesktopAppInfo
+except (ImportError, ValueError, AttributeError):
+    DesktopAppInfo = Gio.DesktopAppInfo
+
 MARGINE = 12
 BARRA = 228
 BARRA_STRETTA = 204  # sugli schermi sotto i 1200 pixel
@@ -313,10 +320,10 @@ class Ricerca:
         for i, s in enumerate(STANZE):
             if s["nome"].lower().startswith(q):
                 out.append((f"Vai in {s['nome']}", s["descrizione"], Gio.ThemedIcon.new("go-next"), lambda i=i: self.shell.vai(i)))
-        for gruppo in Gio.DesktopAppInfo.search(q):
+        for gruppo in DesktopAppInfo.search(q):
             for ident in gruppo:
                 try:
-                    a = Gio.DesktopAppInfo.new(ident)
+                    a = DesktopAppInfo.new(ident)
                 except TypeError:  # voce senza programma installato
                     continue
                 if a and a.should_show():

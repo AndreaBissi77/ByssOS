@@ -1,0 +1,8 @@
+// Gli amministratori (gruppo wheel) possono spegnere, riavviare e sospendere
+// dal desktop senza inserire di nuovo la password.
+polkit.addRule(function (action, subject) {
+  if (action.id.indexOf("org.freedesktop.consolekit.system.") === 0 &&
+      subject.isInGroup("wheel")) {
+    return polkit.Result.YES;
+  }
+});

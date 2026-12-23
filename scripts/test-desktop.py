@@ -65,6 +65,14 @@ class Serial:
         out, m = self.expect(r"__RC(\d+)__", timeout)
         return int(m.group(1)), out.partition("\n")[2].strip()
 
+    def root(self, command, timeout=30):
+        """Come run, ma da amministratore con doas."""
+        self.send(f"doas {command}; echo __RC$?__\n")
+        self.expect(r"[Pp]assword.*?:", timeout)
+        self.send("live\n")
+        out, _ = self.expect(r"__RC(\d+)__", timeout)
+        return out.strip()
+
 
 class Qmp:
     def __init__(self, sock):
@@ -119,7 +127,9 @@ def main():
         serial.send("live\n")
         serial.expect(r"Password:", 20)
         serial.send("live\n")
-        time.sleep(3)
+        # Il profilo interroga il terminale e scarta quello che si scrive
+        # prima del prompt
+        serial.expect(r"live@byssos:\S* \$ ", 60)
         serial.run("true")
 
         missing = PROCESSES
@@ -131,8 +141,10 @@ def main():
         shot("1-benvenuto")
         if missing:
             say(f"ERRORE: processi non avviati: {' '.join(missing)}")
-            for c in ("ps ax | tail -40", "doas -n true", "tail -40 /var/log/Xorg.0.log",
-                      "tail -40 /var/log/lightdm/lightdm.log", "tail -40 ~/.xsession-errors", "tail -40 ~/.cache/byssos-stanze.log"):
+            for c in ("tail -60 /var/log/lightdm/lightdm.log", "tail -30 /var/log/lightdm/x-0.log",
+                      "tail -30 /var/log/messages"):
+                say(f"# {c}\n{serial.root(c)}")
+            for c in ("ps ax | tail -40", "tail -40 /var/log/Xorg.0.log", "tail -40 ~/.xsession-errors", "tail -40 ~/.cache/byssos-stanze.log"):
                 say(f"$ {c}\n{serial.run(c)[1]}")
             return 1
         say(f"desktop avviato dopo {time.monotonic() - t0:.0f}s")
